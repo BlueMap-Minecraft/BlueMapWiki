@@ -1,0 +1,35 @@
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      github-actions:
+        patterns: ["*"]
+
+  - package-ecosystem: "bundler"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "just-the-docs"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "jekyll-relative-links"
+        update-types: ["version-update:semver-minor"]
+    groups:
+      bundler:
+        patterns: ["*"]
+
+  - package-ecosystem: "npm"
+    directory: "/.github/faq-updater"
+    schedule:
+      interval: "monthly"
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+    groups:
+      npm:
+        patterns: ["*"]
